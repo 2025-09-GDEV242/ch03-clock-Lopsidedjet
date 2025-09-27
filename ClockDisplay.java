@@ -14,8 +14,13 @@
  */
 public class ClockDisplay
 {
-    private NumberDisplay hours;
-    private NumberDisplay minutes;
+    /*
+     * Here the clockdisplay what the objest in the number display
+     */
+    
+
+    private NumberDisplay hours; // hold hours in this case two set of 12 for AM and PM
+    private NumberDisplay minutes; // 59 min and roll over
     private String displayString;    // simulates the actual display
     
     /**
@@ -61,7 +66,7 @@ public class ClockDisplay
     public void setTime(int hour, int minute)
     {
         hours.setValue(hour);
-        minutes.setValue(minute);
+        minutes.setValue(minute); /// ad an update for am pm here 
         updateDisplay();
     }
 

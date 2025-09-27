@@ -41,7 +41,7 @@ public class NumberDisplay
     public String getDisplayValue()
     {
         if(value < 10) {
-            return "0" + value;
+            return "0" + value; // + is a concation that let u use an string with a int
         }
         else {
             return "" + value;
