@@ -20,6 +20,7 @@ public class ClockDisplay
 
     private NumberDisplay hours; // hold hours in this case two set of 12 for AM and PM
     private NumberDisplay minutes; // 59 min and roll over
+    private String amPM; /// value to set am pm
     private String displayString;    // simulates the actual display
     
     /**
@@ -30,7 +31,9 @@ public class ClockDisplay
     {
         hours = new NumberDisplay(24); /// chnage to 12 wotj rollover?
         minutes = new NumberDisplay(60);
-        updateDisplay();
+        amPM = "AM"; // defult settings
+        setTime (12,0,"AM") ; /// defukt time set
+        
     }
 
     /**
@@ -38,11 +41,12 @@ public class ClockDisplay
      * creates a new clock set at the time specified by the 
      * parameters.
      */
-    public ClockDisplay(int hour, int minute)
+    public ClockDisplay(int hour, int minute, String AMPMInput)
     {
         hours = new NumberDisplay(24); /// chnage to this as well
         minutes = new NumberDisplay(60);
-        setTime(hour, minute);
+        
+        setTime(hour, minute, AMPMInput ); // put imputs here
     }
 
     /**
@@ -54,62 +58,89 @@ public class ClockDisplay
         minutes.increment();
         if(minutes.getValue() == 0) {  // it just rolled over!
             hours.increment();
+            int hours24 = hours.getValue();
+            if (hours24 == 0 || hours24 == 12) {
+                toggleAmPm();
+            }
         } /// might need to add a chnage for AM/PM
+        
+        
         updateDisplay();
     }
 
     /**
-     * Set the time of the display to the specified hour and
-     * minute.
+     * Set the clock time with AM/PM specified (safe version)
+     */
+    public void setTime(int hour, int minute, String amPmInput)
+    {
+        // Sanitize inputs:
+        if (hour < 1 || hour > 12) {
+            hour = 12;
+        }
+
+        if (minute < 0 || minute > 59) {
+            minute = 0;
+        }
+
+        if (!amPmInput.equalsIgnoreCase("AM") && !amPmInput.equalsIgnoreCase("PM")) {
+            amPmInput = "AM";
+        }
+
+        amPM = amPmInput.toUpperCase();
+
+        // Convert to 24-hour format
+        int hour24;
+        if (hour == 12) {
+            hour24 = (amPM.equals("AM")) ? 0 : 12;
+        } else {
+            hour24 = (amPM.equals("AM")) ? hour : hour + 12;
+        }
+
+        hours.setValue(hour24);
+        minutes.setValue(minute);
+
+        updateDisplay();
+    }
+
+    /**
+     * Set time without changing AM/PM
      */
     public void setTime(int hour, int minute)
     {
-        hours.setValue(hour);
-        minutes.setValue(minute); /// ad an update for am pm here 
-        updateDisplay();
+        setTime(hour, minute, amPM);
     }
 
     /**
-     * Return the current time of this display in the format HH:MM.
+     * Return the current display string
      */
     public String getTime()
     {
         return displayString;
     }
-    
+
     /**
-     * Update the internal string that represents the display.
+     * Switch AM to PM or PM to AM
+     */
+    private void toggleAmPm()
+    {
+        amPM = (amPM.equals("AM")) ? "PM" : "AM";
+    }
+
+    /**
+     * Update the internal display string
      */
     private void updateDisplay()
     {
         int hour24 = hours.getValue();
-        int hours12; 
-        String AMPM;  /// dont need = has it just name not value
-        
-        /// if else to swirtch from am/pm
-        if (hour24 < 12 ) {
-            AMPM = "AM";
-        } else {
-            AMPM = "PM";
+        int hour12 = hour24 % 12;
+
+        if (hour12 == 0) {
+            hour12 = 12;
         }
-        /// convert 24 to 12 hour here 
-        hours12 = hour24 % 12; 
-        if (hours12 == 0){
-            hours12 = 12;
-        }
-        
-        /// formant hour and stringe with a leading zero
-        
-        String hourStr;
-        if (hours12 <10){
-            hourStr = "0" + hours12;
-        }
-        else {
-            hourStr = "" + hours12;
-        }
-        
+
+        String hourStr = (hour12 < 10) ? "0" + hour12 : "" + hour12;
         String minuteStr = minutes.getDisplayValue();
-        /// final display 
-        displayString = hourStr + ":" + minuteStr + " "  + AMPM;
+
+        displayString = hourStr + ":" + minuteStr + " " + amPM;
     }
 }
