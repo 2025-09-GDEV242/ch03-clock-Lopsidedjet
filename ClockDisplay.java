@@ -2,8 +2,7 @@
 /**
  * The ClockDisplay class implements a digital clock display for a
  * American-style 12 hour clock. The clock shows hours and minutes. The 
- * range of the clock is 00:00 (midnight) to 11:59 (one minute before 
- * PM).
+ * range of 12 hour AM then PM for 12 and back
  * 
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
@@ -29,7 +28,7 @@ public class ClockDisplay
      */
     public ClockDisplay()
     {
-        hours = new NumberDisplay(24);
+        hours = new NumberDisplay(24); /// chnage to 12 wotj rollover?
         minutes = new NumberDisplay(60);
         updateDisplay();
     }
@@ -41,7 +40,7 @@ public class ClockDisplay
      */
     public ClockDisplay(int hour, int minute)
     {
-        hours = new NumberDisplay(24);
+        hours = new NumberDisplay(24); /// chnage to this as well
         minutes = new NumberDisplay(60);
         setTime(hour, minute);
     }
@@ -55,7 +54,7 @@ public class ClockDisplay
         minutes.increment();
         if(minutes.getValue() == 0) {  // it just rolled over!
             hours.increment();
-        }
+        } /// might need to add a chnage for AM/PM
         updateDisplay();
     }
 
@@ -83,7 +82,34 @@ public class ClockDisplay
      */
     private void updateDisplay()
     {
-        displayString = hours.getDisplayValue() + ":" + 
-                        minutes.getDisplayValue();
+        int hour24 = hours.getValue();
+        int hours12; 
+        String AMPM;  /// dont need = has it just name not value
+        
+        /// if else to swirtch from am/pm
+        if (hour24 < 12 ) {
+            AMPM = "AM";
+        } else {
+            AMPM = "PM";
+        }
+        /// convert 24 to 12 hour here 
+        hours12 = hour24 % 12; 
+        if (hours12 == 0){
+            hours12 = 12;
+        }
+        
+        /// formant hour and stringe with a leading zero
+        
+        String hourStr;
+        if (hours12 <10){
+            hourStr = "0" + hours12;
+        }
+        else {
+            hourStr = "" + hours12;
+        }
+        
+        String minuteStr = minutes.getDisplayValue();
+        /// final display 
+        displayString = hourStr + ":" + minuteStr + " "  + AMPM;
     }
 }

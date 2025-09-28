@@ -7,6 +7,9 @@
  * resulting in display values from 0 to 59. When incremented, the display 
  * automatically rolls over to zero when reaching the limit.
  * 
+ * ALl this code is good for now. it just display time for other class
+ * use clock display and mess with that for 12 hour cool guy time.
+ * 
  * @author Michael Kölling and David J. Barnes
  * @version 2016.02.29
  */
