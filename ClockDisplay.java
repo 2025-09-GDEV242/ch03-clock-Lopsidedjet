@@ -8,8 +8,9 @@
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero.
- * 
- * @author Michael Kölling and David J. Barnes
+ * Been having trpuble figuring out the question does it want two diffrent way o
+ *  of counting time in 12 hour chunck or 24. code at least works.
+ * @author Joseph Patti
  * @version 2016.02.29
  */
 public class ClockDisplay
