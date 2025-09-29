@@ -7,8 +7,9 @@
  * The clock display receives "ticks" (via the timeTick method) every minute
  * and reacts by incrementing the display. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero.
+ * I think this one alos work in output
  * 
- * @author Michael Kölling and David J. Barnes
+ * @author Joseph Patti 
  * @version 2016.02.29
  */
 public class ClockDisplay
