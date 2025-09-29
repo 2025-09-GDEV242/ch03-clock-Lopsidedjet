@@ -16,7 +16,8 @@ public class ClockDisplay
 {
     private NumberDisplay hours;
     private NumberDisplay minutes;
-    private String displayString;    // simulates the actual display
+    private String displayString;  // simulates the actual display
+    private String amPm; /// boolean for am / pm
     
     /**
      * Constructor for ClockDisplay objects. This constructor 
@@ -26,6 +27,7 @@ public class ClockDisplay
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
+        setTime(12, 0, "AM"); /// need a set up for input
         updateDisplay();
     }
 
@@ -34,11 +36,11 @@ public class ClockDisplay
      * creates a new clock set at the time specified by the 
      * parameters.
      */
-    public ClockDisplay(int hour, int minute)
+    public ClockDisplay(int hour, int minute, String amPmInput)
     {
         hours = new NumberDisplay(24);
         minutes = new NumberDisplay(60);
-        setTime(hour, minute);
+        setTime(hour, minute, amPmInput);
     }
 
     /**
@@ -47,10 +49,20 @@ public class ClockDisplay
      */
     public void timeTick()
     {
-        minutes.increment();
-        if(minutes.getValue() == 0) {  // it just rolled over!
+      minutes.increment();
+
+        if (minutes.getValue() == 0) {
             hours.increment();
+            int hourVal = hours.getValue();
+            if (hourVal == 0 || hourVal == 12) {
+                if (amPm == "AM") {
+                    amPm = "PM";
+                } else {
+                    amPm = "AM";
+                }
+            }
         }
+
         updateDisplay();
     }
 
@@ -58,9 +70,24 @@ public class ClockDisplay
      * Set the time of the display to the specified hour and
      * minute.
      */
-    public void setTime(int hour, int minute)
+    public void setTime(int hour, int minute, String amPmInput)
     {
-        hours.setValue(hour);
+        if (amPmInput == "AM") {
+            amPm = "AM";
+            if (hour == 12) {
+                hours.setValue(0);
+            } else {
+                hours.setValue(hour);
+            }
+        } else if (amPmInput == "PM") {
+            amPm = "PM";
+            if (hour == 12) {
+                hours.setValue(12);
+            } else {
+                hours.setValue(hour + 12);
+            }
+        }
+
         minutes.setValue(minute);
         updateDisplay();
     }
@@ -77,8 +104,13 @@ public class ClockDisplay
      * Update the internal string that represents the display.
      */
     private void updateDisplay()
-    {
-        displayString = hours.getDisplayValue() + ":" + 
-                        minutes.getDisplayValue();
+    {int hour24 = hours.getValue();
+        int hour12 = hour24 % 12;
+        if (hour12 == 0) {
+            hour12 = 12;
+        }
+
+        String minuteString = minutes.getDisplayValue();
+        displayString = (hour12 < 10 ? "0" + hour12 : "" + hour12) + ":" + minuteString + " " + amPm;
     }
 }
